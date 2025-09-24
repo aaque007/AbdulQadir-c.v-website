@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AbdulQadir Siddiqui — Portfolio</title>
+<meta name="description" content="Portfolio — AbdulQadir Siddiqui. React, Flutter, Firebase, Projects, Contact." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #f7f8fb;
+    --panel: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: linear-gradient(90deg,#2563eb,#7c3aed);
+    --accent-start:#2563eb;
+    --accent-end:#7c3aed;
+    --card-shadow: 0 12px 28px rgba(2,6,23,.06);
+    --glass: rgba(255,255,255,0.6);
+    --radius:16px;
+    --maxw:1100px;
+  }
+  :root.dark{
+    --bg: #06070a;
+    --panel:#0f1720;
+    --text:#e6eef8;
+    --muted:#9ba9bf;
+    --primary: linear-gradient(90deg,#5dd3ff,#a889ff);
+    --accent-start:#5dd3ff;
+    --accent-end:#a889ff;
+    --card-shadow: 0 12px 40px rgba(2,6,23,.45);
+    --glass: rgba(20,26,42,0.6);
+  }
+
+  /* base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background: radial-gradient(600px 300px at 10% 10%, rgba(37,99,235,0.06), transparent 25%),
+                radial-gradient(500px 240px at 90% 80%, rgba(124,58,237,0.05), transparent 25%),
+                var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    transition: background .35s ease, color .25s ease;
+  }
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+  /* header */
+  header{position:sticky; top:0; z-index:80; backdrop-filter: blur(6px) saturate(120%); background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35)); border-bottom:1px solid rgba(0,0,0,0.04)}
+  :root.dark header{ background: linear-gradient(180deg, rgba(10,18,30,0.6), rgba(10,18,30,0.35)); border-bottom:1px solid rgba(255,255,255,0.04) }
+  .nav{height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; gap:12px; align-items:center; font-weight:700}
+  .logo{width:40px;height:40px;border-radius:10px; background: linear-gradient(135deg,var(--accent-start),var(--accent-end)); box-shadow:var(--card-shadow)}
+  nav ul{display:flex; gap:14px; list-style:none; margin:0; padding:0; align-items:center}
+  nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:600}
+  nav a:hover, nav a.active{color:var(--text); background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(124,58,237,0.06));}
+  .nav-actions{display:flex; gap:10px; align-items:center}
+
+  /* mobile nav */
+  .menu-toggle{display:none; background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:10px}
+  @media (max-width:860px){
+    nav{display:none}
+    .menu-toggle{display:inline-flex}
+    .mobile-nav{display:none; position:absolute; left:16px; right:16px; top:68px; background:var(--panel); border-radius:12px; box-shadow:var(--card-shadow); padding:10px; border:1px solid rgba(0,0,0,0.06)}
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block; padding:10px 12px; border-radius:8px}
+  }
+
+  /* hero */
+  .hero{padding:60px 0 34px; position:relative; overflow:visible}
+  .hero-inner{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center}
+  @media (max-width:980px){ .hero-inner{grid-template-columns:1fr} }
+  .hero-card{background:var(--panel); border-radius:20px; padding:28px; box-shadow:var(--card-shadow); border:1px solid rgba(0,0,0,0.04)}
+  .hero h1{font-size:clamp(1.7rem, 2.5vw + 1.1rem, 2.6rem); margin:0 0 12px; line-height:1.05}
+  .accent-text{background:var(--primary); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800}
+  .hero p{margin:0 0 18px; color:var(--muted)}
+
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; font-weight:700; text-decoration:none}
+  .btn.primary{background:linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:white; box-shadow:0 10px 30px rgba(100,60,200,0.08)}
+  .btn.ghost{background:transparent; border:1px solid rgba(0,0,0,0.06); color:var(--text)}
+
+  /* hero illustration box (wavy background area) */
+  .hero-illus{height:300px; border-radius:18px; overflow:hidden; position:relative; border:1px solid rgba(0,0,0,0.04); display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(37,99,235,0.06), rgba(124,58,237,0.04))}
+  :root.dark .hero-illus{ background: linear-gradient(180deg, rgba(93,211,255,0.06), rgba(168,137,255,0.06)); }
+
+  /* small cards grid */
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  @media(max-width:620px){ .grid-2{grid-template-columns:1fr} }
+
+  /* about */
+  .about{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start}
+  @media(max-width:900px){ .about{grid-template-columns:1fr} }
+  .about-card{background:var(--panel); padding:18px; border-radius:14px; box-shadow:var(--card-shadow)}
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+  .skill{background:var(--panel); padding:12px; border-radius:12px; display:flex; align-items:center; gap:12px; box-shadow:var(--card-shadow)}
+  .skill .svg{width:44px;height:44px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+  .skill strong{display:block}
+  .skill .level{font-size:.85rem; color:var(--muted)}
+
+  /* projects */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+  .project-card{background:var(--panel); border-radius:14px; overflow:hidden; box-shadow:var(--card-shadow); transition:transform .18s ease, box-shadow .18s ease}
+  .project-card:hover{transform:translateY(-6px)}
+  .project-banner{height:160px; display:flex; align-items:center; justify-content:center; padding:16px}
+  .project-content{padding:16px}
+  .project-title{margin:0 0 8px}
+  .project-meta{color:var(--muted); font-size:.95rem}
+
+  /* lists */
+  .list-grid{display:grid; gap:10px}
+  .list-item{background:var(--panel); padding:12px; border-radius:10px; box-shadow:var(--card-shadow)}
+
+  /* contact */
+  .contact-wrap{display:grid; grid-template-columns:1fr 420px; gap:18px}
+  @media(max-width:980px){ .contact-wrap{grid-template-columns:1fr} }
+  .contact-card{background:var(--panel); padding:18px; border-radius:12px; box-shadow:var(--card-shadow)}
+
+  /* footer */
+  footer{margin-top:36px; position:relative; overflow:hidden; padding:60px 0 80px; background:linear-gradient(180deg, rgba(37,99,235,0.02), rgba(124,58,237,0.02)) }
+  :root.dark footer{ background: linear-gradient(180deg, rgba(10,18,30,0.6), rgba(10,18,30,0.45)); }
+
+  /* waves: svg will be positioned in HTML */
+
+  /* reveal */
+  [data-reveal]{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease}
+  [data-reveal].visible{opacity:1; transform:none}
+
+  /* small responsive tweaks */
+  @media(max-width:560px){
+    .hero-illus{height:220px}
+    .hero-inner{gap:18px}
+  }
+
+  a { color: inherit }
+  .muted a { color: var(--accent-start) }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:800">AbdulQadir Siddiqui</div>
+          <div style="font-size:.85rem;color:var(--muted)">Software Developer — React • Flutter • Firebase</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="downloadCV" class="btn ghost" title="Download CV" aria-label="Download CV" onclick="window.open('/c.v_resume_abdulqadir_siddiqui.pdf','_blank')">Download CV</button>
+        <button id="themeBtn" class="btn ghost" aria-label="Toggle theme">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-inner" >
+        <div class="hero-card" data-reveal>
+          <h1>Hi, I’m <span class="accent-text">AbdulQadir Siddiqui</span></h1>
+          <p>I recently graduated (BSCS) from COMSATS University, Abbottabad. I build web & mobile applications using React, Flutter and Firebase. My final year project was a Flutter-based Quit Smoking app intended to help users change behavior.</p>
+
+          <div class="hero-cta" style="margin-top:16px">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+
+          <div style="margin-top:14px; color:var(--muted); font-weight:600">Open to: Remote · Hybrid · On-site</div>
+        </div>
+
+        <div class="hero-illus" aria-hidden="true" data-reveal>
+          <!-- small illustrative SVG with floating shapes -->
+          <svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="320" height="240" rx="18" fill="url(#gA)" opacity="0.06"/>
+            <g transform="translate(28,18)" fill="none" stroke="url(#gA)" stroke-width="1.6">
+              <circle cx="80" cy="70" r="46" opacity="0.22"/>
+              <path d="M12 170c24-28 74-36 122-12" opacity="0.36"/>
+            </g>
+            <!-- small app mock -->
+            <g transform="translate(54,36)">
+              <rect x="0" y="0" width="140" height="180" rx="12" fill="#fff" opacity="0.9"/>
+              <rect x="10" y="12" width="120" height="28" rx="6" fill="#e6eef8"/>
+              <rect x="12" y="52" width="116" height="14" rx="4" fill="#f4f7fb"/>
+              <rect x="12" y="72" width="116" height="18" rx="6" fill="#f4f7fb"/>
+              <rect x="12" y="96" width="76" height="10" rx="4" fill="#e6eef8"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- bottom wave (light/dark adaptive) -->
+      <div style="position:relative; margin-top:26px; height:120px; pointer-events:none;">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <defs>
+            <linearGradient id="waveGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#2563eb" stop-opacity="0.10"></stop>
+              <stop offset="1" stop-color="#7c3aed" stop-opacity="0.07"></stop>
+            </linearGradient>
+            <linearGradient id="waveGradDark" x1="0" x2="1">
+              <stop offset="0" stop-color="#5dd3ff" stop-opacity="0.12"></stop>
+              <stop offset="1" stop-color="#a889ff" stop-opacity="0.12"></stop>
+            </linearGradient>
+          </defs>
+          <path id="wavePath" d="M0,40 C240,120 480,0 720,40 C960,80 1200,0 1440,40 L1440,120 L0,120 Z" fill="url(#waveGrad)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" >
+      <div class="about" >
+        <div class="about-card" data-reveal>
+          <figure style="margin:0">
+            <img src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='800' height='560'>
+                <rect width='100%' height='100%' rx='12' fill='%23f3f6fb'/>
+                <g transform='translate(40,40)'>
+                  <rect x='0' y='0' width='280' height='400' rx='12' fill='%23fff' stroke='%23e6eef8'/>
+                  <rect x='18' y='18' width='244' height='28' rx='6' fill='%23e6eef8'/>
+                  <rect x='18' y='56' width='120' height='12' rx='6' fill='%23f4f7fb'/>
+                  <rect x='18' y='76' width='120' height='12' rx='6' fill='%23f4f7fb'/>
+                </g>
+              </svg>" alt="Portrait placeholder" style="width:100%; border-radius:10px; display:block;"/>
+          </figure>
+          <p class="muted" style="margin-top:10px">House# 22, Street#7, Raja Akhtar Road, Shahpur, Bhara Kahu, Islamabad, Pakistan</p>
+        </div>
+
+        <div class="about-card" data-reveal>
+          <h2>About Me</h2>
+          <p>I’m a Computer Science graduate (COMSATS University, Abbottabad). I build web & mobile apps focused on performance and UX — using React.js for front-end and Flutter for mobile. I use Firebase for backend features and prototyping.</p>
+          <p>Final year project: <strong>Quit Smoking App</strong> (Flutter + Firebase) — designed to help users quit by tracking progress and sending motivational reminders.</p>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <span style="background:linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:white; padding:8px 12px; border-radius:999px; font-weight:700; font-size:.9rem">Open to Work</span>
+            <span style="background:rgba(0,0,0,0.04); padding:8px 12px; border-radius:999px; color:var(--muted); font-weight:600">COMSATS '25</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 data-reveal>Skills</h2>
+      <p class="muted" data-reveal>Technologies & tools I use most.</p>
+
+      <div class="skills-grid" data-reveal style="margin-top:12px">
+        <!-- React -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 128 128" fill="none"><g stroke="#61DAFB" stroke-width="6" fill="none"><ellipse cx="64" cy="64" rx="50" ry="20"/><ellipse cx="64" cy="64" rx="50" ry="20" transform="rotate(60 64 64)"/><ellipse cx="64" cy="64" rx="50" ry="20" transform="rotate(120 64 64)"/></g><circle cx="64" cy="64" r="8" fill="#61DAFB"/></svg>
+          </div>
+          <div>
+            <strong>React.js</strong>
+            <div class="level muted">Advanced</div>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#F7DF1E" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v20H2z" opacity="0.05"/><path d="M8.7 12.9c0 1.9 1.1 2.7 2.4 2.7 1.1 0 1.8-.4 2.1-1.5l1.3.8c-.4 1.4-1.6 2.2-3.4 2.2-2.2 0-3.6-1.3-3.6-3.4V9.6h1.2v3.3zm6.9 2.7c.9 0 1.6-.2 2.1-.7.4-.4.6-1 .6-1.8V9.6h1.2v4.1c0 1.8-1 3-3.5 3z"/></svg>
+          </div>
+          <div>
+            <strong>JavaScript (ES6+)</strong>
+            <div class="level muted">Advanced</div>
+          </div>
+        </div>
+
+        <!-- HTML/CSS -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#E44D26" xmlns="http://www.w3.org/2000/svg"><path d="M3 2l1 18 8 2 8-2 1-18H3z" opacity="0.08"/><path d="M7 8h10M7 12h7" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <strong>HTML & CSS / Tailwind</strong>
+            <div class="level muted">Advanced</div>
+          </div>
+        </div>
+
+        <!-- Flutter -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 256 256" fill="#42A5F5" xmlns="http://www.w3.org/2000/svg"><path d="M117 20 28 108l64-48 96 96-71-136z" opacity="0.12"/><path d="M28 108 164 244" stroke="#42A5F5" stroke-width="16" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <strong>Flutter</strong>
+            <div class="level muted">Intermediate</div>
+          </div>
+        </div>
+
+        <!-- Firebase -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFCA28" xmlns="http://www.w3.org/2000/svg"><path d="M12 2s-6 5-6 10c0 5.5 6 10 6 10s6-4.5 6-10c0-5-6-10-6-10z" opacity="0.14"/><path d="M12 3.5c-1.8 1.8-3 4-3 6.5 0 5 3 7 3 7s3-2 3-7c0-2.5-1.2-4.7-3-6.5z" stroke="#FFCA28" stroke-width="1.1" fill="none"/></svg>
+          </div>
+          <div>
+            <strong>Firebase</strong>
+            <div class="level muted">Intermediate</div>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#94A3B8" xmlns="http://www.w3.org/2000/svg"><path d="M8 7 3 12l5 5" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7 21 12l-5 5" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <strong>C/C++, Python, Dart, Java</strong>
+            <div class="level muted">Competent</div>
+          </div>
+        </div>
+
+        <!-- Git -->
+        <div class="skill">
+          <div class="svg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#F05032" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.07 13.41 3.5 9.5 7.41 18.09 16 22 12.07zM4 14.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" /></svg>
+          </div>
+          <div>
+            <strong>Git & GitHub</strong>
+            <div class="level muted">Advanced</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 data-reveal>Projects</h2>
+      <p class="muted" data-reveal>Selected projects — coursework, internship work, and personal builds.</p>
+
+      <div class="projects-grid" style="margin-top:12px">
+        <!-- Quit Smoking App (Flutter + Firebase banner SVG) -->
+        <article class="project-card" data-reveal>
+          <div class="project-banner" style="background: linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:white;">
+            <!-- small composed SVG as banner -->
+            <svg width="100%" height="120" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="100%" height="100%" rx="8" fill="rgba(255,255,255,0.04)"/>
+              <g transform="translate(20,12)">
+                <rect x="0" y="0" rx="12" width="120" height="96" fill="white" opacity="0.12"/>
+                <g transform="translate(140,6)">
+                  <text x="0" y="18" fill="white" font-size="18" font-weight="700">Quit Smoking App</text>
+                  <text x="0" y="42" fill="rgba(255,255,255,0.9)" font-size="13">Flutter • Firebase</text>
+                  <rect x="0" y="56" width="180" height="8" rx="6" fill="rgba(255,255,255,0.18)"/>
+                </g>
+                <g transform="translate(360,18) scale(0.8)">
+                  <!-- stylized heart/health icon -->
+                  <path d="M10 30 C 10 20, 30 12, 40 24 C 50 12, 70 20, 70 30 C70 50,40 70,40 70 C40 70,10 50,10 30 Z" fill="white" opacity="0.85"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Quit Smoking App</h3>
+            <div class="project-meta">Final year project — Flutter mobile app to support users quitting smoking via progress tracking, reminders & motivation. Role: Lead Developer • Tech: Flutter, Firebase</div>
+            <div style="margin-top:10px">
+              <a class="btn primary" href="#" aria-label="Open Demo">Demo</a>
+              <a class="btn" href="#" style="background:transparent;border:1px solid rgba(0,0,0,0.06); margin-left:8px">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- UML Diagrams Generator (React banner) -->
+        <article class="project-card" data-reveal>
+          <div class="project-banner" style="background:linear-gradient(90deg,#f0f6ff,#e6e9ff);">
+            <svg width="100%" height="120" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="100%" height="100%" rx="8" fill="rgba(8,10,15,0.02)"/>
+              <g transform="translate(20,14)" fill="#111827">
+                <rect x="0" y="0" width="220" height="88" rx="10" fill="#0f172a" opacity="0.04"/>
+                <text x="8" y="24" fill="#0f172a" font-size="18" font-weight="700">UML Diagrams Generator</text>
+                <text x="8" y="46" fill="#374151" font-size="12">React.js front-end with templates: class, sequence, use-case, activity</text>
+              </g>
+              <g transform="translate(360,10)">
+                <rect x="0" y="0" width="96" height="96" rx="8" fill="#61DAFB" opacity="0.14"/>
+                <text x="8" y="52" fill="#061126" font-size="12" font-weight="700">React</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">UML Diagrams Generator</h3>
+            <div class="project-meta">Frontend & UI: React.js — login/signup, dashboard, templates, and responsive export options. Role: Frontend Developer</div>
+            <div style="margin-top:10px">
+              <a class="btn primary" href="#" aria-label="Open Live">Live</a>
+              <a class="btn" href="#" style="background:transparent;border:1px solid rgba(0,0,0,0.06); margin-left:8px">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Use Case Diagram Generator -->
+        <article class="project-card" data-reveal>
+          <div class="project-banner" style="background:linear-gradient(90deg,#fff7ed,#fff1d6);">
+            <svg width="100%" height="120" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="100%" height="100%" rx="8" fill="rgba(0,0,0,0.02)"/>
+              <g transform="translate(20,14)">
+                <text x="0" y="24" fill="#92400e" font-size="18" font-weight="800">Use Case Diagram Generator</text>
+                <text x="0" y="46" fill="#92400e" font-size="12">React.js • Node.js — auth, templates, collaborators</text>
+              </g>
+              <g transform="translate(420,16)">
+                <circle cx="40" cy="40" r="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                <text x="6" y="48" font-weight="700" fill="#92400e">UML</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Use Case Diagram Generator</h3>
+            <div class="project-meta">Coursework project — React + Node.js with user projects, share & templates. Role: Developer</div>
+            <div style="margin-top:10px">
+              <a class="btn primary" href="#" aria-label="Open Live">Live</a>
+              <a class="btn" href="#" style="background:transparent;border:1px solid rgba(0,0,0,0.06); margin-left:8px">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <h2 data-reveal>Education</h2>
+      <div class="list-grid" data-reveal>
+        <div class="list-item"><strong>BS Computer Science</strong> — COMSATS University Islamabad, Abbottabad Campus (Mar 2021 – Jul 2025)</div>
+        <div class="list-item"><strong>Intermediate (I.C.S)</strong> — Punjab College (2018 – 2020)</div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="section">
+      <h2 data-reveal>Certificates</h2>
+      <div class="list-grid" data-reveal>
+        <div class="list-item">Flutter Development — DeveloperHub (Apr 2025)</div>
+        <div class="list-item">Full Stack Development — DeveloperHub (May 2025)</div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="section">
+      <h2 data-reveal>Awards</h2>
+      <div class="list-grid" data-reveal>
+        <div class="list-item">Google Developers Club — 1 Day Workshop on Flutter Development (Jul 2025)</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 data-reveal>Contact</h2>
+      <div class="contact-wrap" data-reveal>
+        <div class="contact-card">
+          <p class="muted">Want to collaborate or have a project in mind? Send a message and I’ll respond promptly.</p>
+          <ul style="line-height:1.7; margin-top:10px">
+            <li>Email: <a href="mailto:abdulqadirsiddiqui2002@gmail.com">abdulqadirsiddiqui2002@gmail.com</a></li>
+            <li>Phone: <a href="tel:+923183455502">+92 318 3455502</a></li>
+            <li>Location: Islamabad, Pakistan</li>
+            <li>Availability: Open to Remote / Hybrid / On-Site</li>
+          </ul>
+
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <a href="https://github.com/aaque007/my-website" target="_blank" rel="noopener" aria-label="GitHub" style="text-decoration:none; color:var(--muted)">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdulqadir-athar-b7748a282/" target="_blank" rel="noopener" aria-label="LinkedIn" style="text-decoration:none; color:var(--muted)">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contactForm" novalidate>
+            <div style="display:grid; gap:10px">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"/>
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" required style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"/>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="How can I help?" required style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06); min-height:120px"></textarea>
+              <div style="display:flex; gap:10px; align-items:center">
+                <button class="btn primary" type="submit">Send Message</button>
+                <div id="formStatus" class="muted" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer with top wave -->
+  <footer>
+    <div style="position:relative; top:-56px;">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" style="width:100%; display:block; transform:rotate(180deg)">
+        <defs>
+          <linearGradient id="footGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#2563eb" stop-opacity="0.08"></stop>
+            <stop offset="1" stop-color="#7c3aed" stop-opacity="0.06"></stop>
+          </linearGradient>
+          <linearGradient id="footGradDark" x1="0" x2="1">
+            <stop offset="0" stop-color="#5dd3ff" stop-opacity="0.12"></stop>
+            <stop offset="1" stop-color="#a889ff" stop-opacity="0.12"></stop>
+          </linearGradient>
+        </defs>
+        <path id="footWave" d="M0,40 C240,120 480,0 720,40 C960,80 1200,0 1440,40 L1440,140 L0,140 Z" fill="url(#footGrad)"></path>
+      </svg>
+    </div>
+
+    <div class="container" style="position:relative; top:-64px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+      <div style="color:var(--muted)">© <span id="year"></span> AbdulQadir Siddiqui. All rights reserved.</div>
+      <div>
+        <a class="btn ghost" href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Toggle theme (light default). Persists in localStorage.
+  (function(){
+    const root = document.documentElement;
+    const stored = localStorage.getItem('portfolio-theme');
+    const body = document.body;
+    if(stored === 'dark') body.classList.add('dark');
+    // apply CSS vars: toggle .dark on body reflects :root.dark in CSS? We'll use body class to toggle a data attribute.
+    function applyTheme(){
+      if(body.classList.contains('dark')) {
+        document.documentElement.classList.add('dark');
+        // change wave gradients to dark
+        document.querySelectorAll('#wavePath, #footWave, #wavePath').forEach(p=>{
+          if(p) p.setAttribute('fill', 'url(#waveGradDark)');
+        });
+        document.getElementById('themeBtn').textContent = '☀️';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.querySelectorAll('#wavePath, #footWave').forEach(p=>{
+          if(p) p.setAttribute('fill', 'url(#waveGrad)');
+        });
+        document.getElementById('themeBtn').textContent = '🌙';
+      }
+    }
+    applyTheme();
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      body.classList.toggle('dark');
+      localStorage.setItem('portfolio-theme', body.classList.contains('dark') ? 'dark' : 'light');
+      applyTheme();
+    });
+
+    // mobile menu
+    const menuBtn = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', ()=> {
+      mobileNav.classList.toggle('open');
+      mobileNav.setAttribute('aria-hidden', !mobileNav.classList.contains('open'));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> mobileNav.classList.remove('open')));
+
+    // reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    // contact form: mailto fallback
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      status.textContent = '';
+      const fd = new FormData(form);
+      const name = (fd.get('name')||'').toString().trim();
+      const email = (fd.get('email')||'').toString().trim();
+      const message = (fd.get('message')||'').toString().trim();
+      if(!name || !email || !message){
+        status.textContent = 'Please fill all fields.';
+        status.style.color = 'var(--danger)';
+        return;
+      }
+      // default: open mail client. If you add a backend, set FORM_ENDPOINT.
+      const FORM_ENDPOINT = '';
+      if(!FORM_ENDPOINT){
+        const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+        window.location.href = `mailto:abdulqadirsiddiqui2002@gmail.com?subject=${encodeURIComponent('Portfolio contact from ' + name)}&body=${body}`;
+        status.textContent = 'Opening your mail app…';
+        status.style.color = 'var(--muted)';
+        form.reset();
+        return;
+      }
+      // else send to endpoint
+      status.textContent = 'Sending…';
+      fetch(FORM_ENDPOINT, { method:'POST', body: fd, headers:{ 'Accept':'application/json' } })
+        .then(res => {
+          if(res.ok){ status.textContent = 'Message sent — thank you!'; status.style.color = 'var(--success)'; form.reset(); }
+          else { status.textContent = 'Error sending message.'; status.style.color = 'var(--danger)'; }
+        }).catch(()=> { status.textContent = 'Network error.'; status.style.color = 'var(--danger)'; });
+    });
+
+    // scrollspy (active link)
+    const sections = ['about','skills','projects','education','certificates','awards','contact'];
+    const navLinks = Array.from(document.querySelectorAll('nav a'));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${en.target.id}`));
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+    sections.forEach(id => { const el = document.getElementById(id); if(el) spy.observe(el); });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
